@@ -2,8 +2,7 @@ name: Mika Dev APK
 
 # Build the owner's feature branch without requiring a PR or a main-branch push.
 on:
-  push:
-    branches: [feat/capsule-controls]
+  # [手动构建] 仅允许 Actions 页面手动触发，push 不再自动构建
   workflow_dispatch:
 
 permissions:
