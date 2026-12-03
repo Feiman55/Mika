@@ -57,6 +57,7 @@ object Licenses {
         Entry("Apache Commons Codec", "Apache-2.0", "Apache Commons Compress 的依赖。Copyright 2002-2025 The Apache Software Foundation."),
         Entry("Apache Commons IO", "Apache-2.0", "Apache Commons Compress 的依赖。Copyright 2002-2025 The Apache Software Foundation."),
         Entry("Apache Commons Lang", "Apache-2.0", "Apache Commons Compress 的依赖。Copyright 2001-2025 The Apache Software Foundation."),
+        Entry("SnakeYAML Engine", "Apache-2.0", "版本 2.10,导入别家技能时解析 SKILL.md 头部的 YAML。https://bitbucket.org/snakeyaml/snakeyaml-engine"),
         Entry("Kotlin 标准库", "Apache-2.0", "kotlin-stdlib 2.1.20 等,以及 JetBrains annotations 23.0.0。https://kotlinlang.org/"),
         Entry("kotlinx.coroutines", "Apache-2.0", "版本 1.9.0。https://github.com/Kotlin/kotlinx.coroutines"),
         Entry("kotlinx.serialization", "Apache-2.0", "版本 1.7.3。https://github.com/Kotlin/kotlinx.serialization"),
@@ -112,7 +113,7 @@ fun LicensesScreen(onBack: () -> Unit) {
             }
         }
         GroupLabel(stringResource(R.string.licenses_third_party, thirdParty.size))
-        GroupCard {
+        GroupCard(note = stringResource(R.string.licenses_footer)) {
             thirdParty.forEachIndexed { i, e ->
                 Column {
                     ListRow(null, e.name, e.license, first = i == 0)
@@ -120,7 +121,6 @@ fun LicensesScreen(onBack: () -> Unit) {
                 }
             }
         }
-        FooterNote(stringResource(R.string.licenses_footer))
     }
 }
 
